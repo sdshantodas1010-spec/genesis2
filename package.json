@@ -1,0 +1,39 @@
+{
+  "name": "genesis-22",
+  "version": "4.0.0",
+  "private": true,
+  "description": "GENESIS 22: SUST ৩৬তম ব্যাচ, জেনেটিক ইঞ্জিনিয়ারিং ও বায়োটেকনোলজি বিভাগ",
+  "scripts": {
+    "build": "node build-data.js && esbuild src/client/firebase-auth.ts --bundle --minify --outfile=public/firebase-auth.js --format=iife --platform=browser && esbuild src/client/covermaker.ts --bundle --minify --outfile=public/covermaker.js --format=iife --platform=browser && esbuild src/client/funds.ts --bundle --minify --outfile=public/funds.js --format=iife --platform=browser && esbuild src/client/dnacard.ts --bundle --minify --outfile=public/dnacard.js --format=iife --platform=browser",
+    "dev": "npm run build && tsx server.ts",
+    "start": "tsx server.ts",
+    "test": "tsx --test server.test.ts ui.test.ts firestore.rules.test.ts",
+    "lint": "npx tsc --noEmit && npx eslint firestore.rules && node --check build-data.js && for f in public/*.js; do node --check \"$f\" || exit 1; done"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.187.0",
+    "@types/web-push": "^3.6.4",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
+    "esbuild": "^0.28.2",
+    "express": "^4.21.2",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "html-to-image": "^1.11.13",
+    "jspdf": "^4.2.1",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "eslint": "^10.16.0",
+    "tsx": "^4.23.15"
+  }
+}

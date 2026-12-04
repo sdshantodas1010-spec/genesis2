@@ -1,0 +1,611 @@
+/* GENESIS 22 · GEB 22nd Batch Student ID Card Studio (Gel Lab · Square 1:1 & Banner 3:1) */
+.dnac-studio {
+  display: grid;
+  grid-template-columns: minmax(290px, 370px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .dnac-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Left Form Column */
+.dnac-controls {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.dnac-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.dnac-panel .exrow {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.dnac-panel .exrow[hidden] {
+  display: none;
+}
+.dnac-panel .exrow .fld {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnac-panel .exrow .fld[readonly] {
+  background: var(--card2);
+  color: var(--muted);
+  cursor: default;
+}
+.dnac-panel .exl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+}
+.dnac-grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .dnac-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.dnac-photo-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dnac-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.dnac-seg .fc {
+  justify-content: center;
+  min-height: 34px;
+}
+.dnac-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+.dnac-actions .btn.pri {
+  flex: 1 1 100%;
+  min-height: 40px;
+}
+
+/* Right Card Stage */
+.dnac-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dnac-stage-mat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--card2);
+  background-image:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+:root[data-theme="dark"] .dnac-stage-mat {
+  background-color: #080C14;
+  background-image:
+    linear-gradient(90deg, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+}
+
+.dnac-stage-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 11.5px/1.2 var(--f-mono);
+  color: var(--muted);
+}
+
+.dnac-card-viewport {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 10px;
+  perspective: 1200px;
+}
+.dnac-card-frame {
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry));
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+.dnac-card-frame.ratio-11 { max-width: 380px; aspect-ratio: 1 / 1; }
+.dnac-card-frame.ratio-1500x500 { max-width: 560px; aspect-ratio: 3 / 1; }
+.dnac-card-frame.dnac-exporting {
+  transform: none !important;
+  transition: none !important;
+}
+
+.dnac-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dnac-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.dnac-exporting .dnac-card-inner {
+  transition: none !important;
+}
+
+.dnac-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 14px;
+  box-shadow: 0 18px 36px rgba(4, 7, 15, 0.36);
+}
+.dnac-back {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 20% 10%, rgba(168, 85, 247, 0.18), transparent 55%), #080C17;
+  color: #F8FAFC;
+  border: 1px solid rgba(199, 155, 255, 0.25);
+  gap: 8px;
+}
+
+/* Gel Lab Theme */
+.dnac-t-gel {
+  background: radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.22), transparent 52%),
+    linear-gradient(160deg, #0D061C 0%, #07040F 100%);
+  border: 1px solid rgba(199, 155, 255, 0.26);
+  color: #F3E8FF;
+  gap: 8px;
+}
+.dnac-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.dnac-hd.compact {
+  align-items: center;
+}
+.dnac-kicker {
+  font: 700 9.5px/1.2 var(--f-mono);
+  letter-spacing: 0.08em;
+  color: #C79BFF;
+}
+.dnac-dept {
+  font-size: 9.5px;
+  color: #A692C9;
+  margin-top: 2px;
+}
+.dnac-uv-stamp {
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 79, 216, 0.55);
+  color: #FF4FD8;
+  font: 700 8px/1 var(--f-mono);
+  letter-spacing: 0.07em;
+  transform: rotate(4deg);
+  flex-shrink: 0;
+}
+.dnac-uv-stamp.static {
+  transform: none;
+}
+
+/* Portrait & Identity Hero */
+.dnac-hero-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dnac-portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(199, 155, 255, 0.45);
+  background: linear-gradient(145deg, #1A0F33, #0F0720);
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.dnac-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dnac-avatar-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #E9D5FF;
+}
+.dnac-avatar-fallback span {
+  font: 800 22px/1 var(--f-head);
+  letter-spacing: -0.02em;
+}
+.dnac-avatar-fallback small {
+  font: 700 8px/1 var(--f-mono);
+  color: #A78BFA;
+  letter-spacing: 0.08em;
+}
+
+.dnac-hero-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+.dnac-name {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', var(--f-head);
+  font-weight: 800;
+  font-size: 15.5px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dnac-reg-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.dnac-reg-line span {
+  font: 600 8.5px/1 var(--f-mono);
+  color: #9A84C2;
+  letter-spacing: 0.06em;
+}
+.dnac-reg-line b {
+  font: 700 12px/1 var(--f-mono);
+  color: #F0ABFC;
+  font-variant-numeric: tabular-nums;
+}
+.dnac-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  max-width: 100%;
+}
+.dnac-batch-tag {
+  font: 600 8.5px/1.2 var(--f-mono);
+  color: #CBD5E1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.14);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dnac-blood-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 8.5px/1.2 var(--f-mono);
+  color: #CBD5E1;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+.dnac-blood-tag.has-bg {
+  color: #FECDD3;
+  background: rgba(225, 29, 72, 0.26);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+/* ID Card Metadata Grid */
+.dnac-id-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.dnac-id-cell {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(199, 155, 255, 0.16);
+  border-radius: 7px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+.dnac-id-cell span {
+  display: block;
+  font: 700 7.5px/1.1 var(--f-mono);
+  letter-spacing: 0.07em;
+  color: #9A84C2;
+  margin-bottom: 2px;
+}
+.dnac-id-cell b {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #F8FAFC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnac-id-cell b.mono {
+  font-family: var(--f-mono);
+  font-size: 10px;
+}
+
+.dnac-gel-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dnac-gel-foot-lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 8px/1 var(--f-mono);
+  letter-spacing: 0.07em;
+  color: #8F7BB0;
+}
+.dnac-gel-foot-lbl code {
+  color: #C79BFF;
+}
+.dnac-gel-stripe {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+/* Banner 3:1 Compact Layout */
+.dnac-t-gel.is-banner {
+  padding: 11px 14px;
+  justify-content: center;
+}
+.dnac-banner-grid {
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+}
+.dnac-banner-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.dnac-portrait.is-banner {
+  width: 92px;
+  height: 92px;
+}
+.dnac-banner-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dnac-identity-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dnac-t-gel.is-banner .dnac-name {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnac-reg-code {
+  font: 700 11px/1 var(--f-mono);
+  color: #F0ABFC;
+  flex-shrink: 0;
+}
+.dnac-id-grid.banner {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.dnac-id-grid.banner .dnac-id-cell {
+  padding: 4px 6px;
+}
+.dnac-stripe-wrap .dnac-gel-stripe {
+  height: 18px;
+}
+
+/* Back Face */
+.dnac-back-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 1px solid rgba(199, 155, 255, 0.22);
+  padding-bottom: 6px;
+}
+.dnac-back-hd h3 {
+  margin: 2px 0 0;
+  font: 800 15px/1.15 var(--f-head);
+}
+.dnac-back-hd code {
+  font: 700 11px/1 var(--f-mono);
+  color: #F0ABFC;
+}
+.dnac-back-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.dnac-back-meta-grid div {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.08);
+}
+.dnac-back-meta-grid span {
+  display: block;
+  font: 700 7.5px/1 var(--f-mono);
+  color: #94A3B8;
+  margin-bottom: 2px;
+}
+.dnac-back-meta-grid b {
+  display: block;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnac-back-lbl {
+  font: 700 8.5px/1.2 var(--f-mono);
+  letter-spacing: 0.05em;
+  opacity: 0.72;
+  margin-bottom: 4px;
+}
+.dnac-back-codons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-height: 70px;
+  overflow: hidden;
+}
+.dnac-codon4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  font: 700 9px/1 var(--f-mono);
+}
+.dnac-codon4 small {
+  font-size: 7px;
+  opacity: 0.55;
+  margin-right: 2px;
+}
+.dnac-back-qrrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(199, 155, 255, 0.22);
+}
+.dnac-back-qr {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(199, 155, 255, 0.28);
+}
+.dnac-back-qr svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dnac-back-qrinfo {
+  font-size: 10px;
+  line-height: 1.3;
+  min-width: 0;
+}
+.dnac-back-qrinfo b {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+.dnac-back-qrinfo span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnac-back-qrinfo code {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--f-mono);
+  opacity: 0.78;
+}
+
+.dnac-back.is-banner {
+  padding: 10px 14px;
+  gap: 6px;
+}
+.dnac-back.is-banner .dnac-back-sec {
+  display: none;
+}
+.dnac-back.is-banner .dnac-back-meta-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .dnac-stage-mat { padding: 10px; }
+  .dnac-card-frame.ratio-11 { max-width: 312px; }
+  .dnac-card-frame.ratio-1500x500 { max-width: 100%; min-height: 162px; }
+  .dnac-face { padding: 11px 12px; }
+  .dnac-portrait { width: 58px; height: 58px; }
+  .dnac-name { font-size: 13.5px; }
+  .dnac-batch-tag, .dnac-blood-tag { font-size: 8px; padding: 2px 5px; }
+  .dnac-portrait.is-banner { width: 66px; height: 66px; }
+  .dnac-banner-grid { grid-template-columns: 70px minmax(0, 1fr); gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dnac-card-inner,
+  .dnac-card-frame {
+    animation: none !important;
+    transition: none !important;
+  }
+}

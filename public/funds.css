@@ -1,0 +1,635 @@
+/* GENESIS 22 · Batch Funds Dashboard & QR Treasury */
+.fn-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fn-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 6px;
+}
+.fn-kick {
+  font: 600 11.5px/1.3 var(--f-mono);
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.fn-header h2 {
+  margin: 0;
+  font: 800 clamp(24px, 2.6vw, 32px)/1.12 var(--f-head);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.fn-sub {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.fn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fn-admin-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px var(--f-mono);
+  color: var(--accent-ink);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+
+/* KPI Strip (3 cards by default, 4 cards when batch goal is set) */
+.fn-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.fn-kpi-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fn-kpi {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fn-kpi-lbl {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fn-kpi-val {
+  font: 700 clamp(22px, 2.2vw, 28px)/1.15 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.fn-kpi-val.pos { color: #16A34A; }
+:root[data-theme="dark"] .fn-kpi-val.pos { color: #34D399; }
+.fn-kpi-val.warn { color: var(--am); }
+.fn-kpi-val.neg { color: var(--signal); }
+.fn-kpi-meta {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: auto;
+}
+.fn-prog {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--card2);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.fn-prog-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width .25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* bKash & Nagad QR Payment Gateways */
+.fn-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fn-pay-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fn-pay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line2);
+}
+.fn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fn-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font: 800 14px var(--f-head);
+  color: #FFFFFF;
+  flex: none;
+}
+.fn-brand-mark.bkash { background: #E2136E; }
+.fn-brand-mark.nagad { background: #F7941D; }
+.fn-brand b {
+  display: block;
+  font: 700 15.5px/1.2 var(--f-head);
+  color: var(--ink);
+}
+.fn-brand small {
+  display: block;
+  font: 500 12px var(--f-mono);
+  color: var(--muted);
+}
+.fn-pay-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.fn-qr-box {
+  width: 148px;
+  height: 148px;
+  flex: none;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+.fn-qr-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.fn-qr-box svg,
+.fn-qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.fn-qr-empty {
+  width: 148px;
+  height: 148px;
+  flex: none;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--card2);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  font-size: 12px;
+  color: var(--muted);
+}
+.fn-pay-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fn-pay-num {
+  font: 700 clamp(17px, 1.8vw, 20px)/1.2 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  word-break: break-all;
+}
+.fn-pay-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fn-pay-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Main Workspace Panel */
+.fn-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fn-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.fn-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+}
+.fn-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 13px var(--f-body);
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.fn-seg button.on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="dark"] .fn-seg button.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.fn-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.fn-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 240px;
+}
+.fn-search {
+  min-width: 210px;
+  max-width: 300px;
+  flex: 1;
+}
+.fn-filter-grp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 7px;
+  background: var(--card2);
+  border: 1px solid var(--line);
+}
+.fn-filter-grp button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px var(--f-body);
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fn-filter-grp button.on {
+  background: var(--card);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+/* Ledger Table */
+.fn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.fn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.fn-table th {
+  text-align: left;
+  padding: 10px 10px;
+  font: 600 12px var(--f-mono);
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.fn-table th.num,
+.fn-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--f-mono);
+}
+.fn-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line2);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.fn-table tbody tr:hover {
+  background: var(--card2);
+}
+.fn-reg {
+  font: 500 12.5px var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.fn-stu-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.fn-sub-meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.fn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 12px var(--f-body);
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.fn-status.paid {
+  background: color-mix(in srgb, #16A34A 14%, transparent);
+  color: #15803D;
+}
+:root[data-theme="dark"] .fn-status.paid { color: #4ADE80; }
+.fn-status.partial {
+  background: color-mix(in srgb, #D97706 16%, transparent);
+  color: #B45309;
+}
+:root[data-theme="dark"] .fn-status.partial { color: #FBBF24; }
+.fn-status.due {
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+  color: var(--signal);
+}
+.fn-row-acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Expense Category Breakdown */
+.fn-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--card2);
+}
+.fn-cat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fn-cat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.fn-cat-top b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fn-cat-top span {
+  font: 600 12px var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Timeline Activity List */
+.fn-act-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fn-act-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--line2);
+}
+.fn-act-item:last-child { border-bottom: 0; }
+.fn-act-main b {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+}
+.fn-act-main small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.fn-act-amt {
+  font: 700 14px var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fn-act-amt.in { color: #16A34A; }
+:root[data-theme="dark"] .fn-act-amt.in { color: #4ADE80; }
+.fn-act-amt.out { color: var(--signal); }
+
+/* Modals */
+.fn-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  background: rgba(9, 13, 22, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.fn-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.fn-modal.sm { max-width: 400px; }
+.fn-modal-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.fn-modal-hd h3 {
+  margin: 0;
+  font: 700 17.5px var(--f-head);
+  color: var(--ink);
+}
+.fn-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fn-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fn-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fn-field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fn-calc-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card2);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fn-calc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fn-calc-top b {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.fn-calc-hint {
+  font-size: 12px;
+  color: var(--accent-ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.fn-qr-zoom-stage {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  width: 260px;
+  height: 260px;
+}
+.fn-qr-zoom-stage svg,
+.fn-qr-zoom-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fn-err {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--signal-soft);
+  color: var(--signal);
+  font-size: 13px;
+  font-weight: 600;
+}
+.fn-stmt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line2);
+}
+.fn-stmt-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line2);
+}
+
+@media (max-width: 1080px) {
+  .fn-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fn-kpi-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .fn-pay-grid { grid-template-columns: 1fr; }
+  .fn-kpi-grid.cols-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .fn-kpi-grid, .fn-kpi-grid.cols-3 { grid-template-columns: 1fr; }
+  .fn-pay-body { flex-direction: column; align-items: flex-start; }
+  .fn-grid2 { grid-template-columns: 1fr; }
+  .fn-panel { padding: 14px; }
+  .fn-pay-card { padding: 14px; }
+}
+
+@media print {
+  body.fn-printing .sbar,
+  body.fn-printing .top,
+  body.fn-printing footer,
+  body.fn-printing .fn-actions,
+  body.fn-printing .fn-pay-btns,
+  body.fn-printing .fn-toolbar,
+  body.fn-printing .fn-row-acts {
+    display: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": " GENESIS 22",
+  "description": "Genetic Engineering and Biotechnology (GEB), SUST",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
